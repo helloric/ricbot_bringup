@@ -8,6 +8,6 @@ def generate_launch_description():
             package='ricbot_bringup',
             namespace='ricbot',
             executable='ricbot_bringup_node',
-            name='sim'
+            name='ricbot'
         )
     ])
