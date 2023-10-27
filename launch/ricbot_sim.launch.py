@@ -32,16 +32,7 @@ def launch_setup(context, *args, **kwargs):
             'robot_name': LaunchConfiguration('robot_name').perform(context),
             'update_rate': LaunchConfiguration('update_rate').perform(context)
         }.items()))
-
-    # run rviz
-    launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(find_pkg_share(
-            'ricbot_bringup') + '/launch/includes/rviz_minimal.launch.py'),
-        launch_arguments={
-            'robot_name': LaunchConfiguration('robot_name').perform(context)
-        }.items()))
-    # TODO: run gzsim
-
+    # run headless gazebo sim
     return launch_description
 
 
