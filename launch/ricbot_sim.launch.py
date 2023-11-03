@@ -1,3 +1,6 @@
+"""Start the simulated RICBot, including its robot_description,
+state_publisher, nav2, the custom ricbot.launch.py-noe
+"""
 from launch import LaunchDescription
 from launch.actions import OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource, FrontendLaunchDescriptionSource
@@ -12,7 +15,7 @@ def launch_setup(context, *args, **kwargs):
     launch_description = [
         DeclareLaunchArgument(
             'use_sim_time',
-            default_value='false',
+            default_value='true',
             description='Use simulation (Gazebo) clock if true'),
         Node(
             package='ricbot_bringup',
@@ -23,6 +26,7 @@ def launch_setup(context, *args, **kwargs):
     ]
 
     # upload robot description
+    # TODO: move to robot.launch.py?
     launch_description.append(IncludeLaunchDescription(
         PythonLaunchDescriptionSource(find_pkg_share(
             'ricbot_bringup') + '/launch/includes/robot.launch.py'),
@@ -32,7 +36,7 @@ def launch_setup(context, *args, **kwargs):
             'robot_name': LaunchConfiguration('robot_name').perform(context),
             'update_rate': LaunchConfiguration('update_rate').perform(context)
         }.items()))
-    # run headless gazebo sim
+    # just publish launch description and robot_state_publisher
     return launch_description
 
 
