@@ -17,6 +17,7 @@ def launch_setup(context, *args, **kwargs):
             'use_sim_time',
             default_value='true',
             description='Use simulation (Gazebo) clock if true'),
+        # simple node with own Python 3 code
         Node(
             package='ricbot_bringup',
             namespace='ricbot',
@@ -36,7 +37,11 @@ def launch_setup(context, *args, **kwargs):
             'robot_name': LaunchConfiguration('robot_name').perform(context),
             'update_rate': LaunchConfiguration('update_rate').perform(context)
         }.items()))
-    # just publish launch description and robot_state_publisher
+    
+    # TODO: pose-provider?
+    # TODO: ricbot_navigation/launch/move_base.launch.py -> nav2_bringup
+    # TODO: ricbot_bringup/launch/includes/mobile_base.launch.py -> cmd_vel_mux
+    # TODO: launch simulated kobuki-node
     return launch_description
 
 

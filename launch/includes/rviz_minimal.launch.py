@@ -1,3 +1,4 @@
+# Launch rviz2 with the configuration from the given robot name
 from launch import LaunchDescription
 from launch.actions import OpaqueFunction
 from launch_ros.actions import Node
