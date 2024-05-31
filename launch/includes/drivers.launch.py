@@ -24,7 +24,7 @@ def launch_setup(context, *args, **kwargs):
             executable='rplidar_composition',
             output='screen',
             parameters=[{
-                'serial_port': '/dev/ttyUSB1',
+                'serial_port': LaunchConfiguration('laser_usb').perform(context),
                 'serial_baudrate': 115200,  # A1 / A2
                 # 'serial_baudrate': 256000, # A3
                 'frame_id': 'laser',
@@ -59,7 +59,7 @@ def launch_setup(context, *args, **kwargs):
         package='kobuki_node',
         name='kobuki_ros_node',
         plugin='kobuki_node::KobukiRos',
-        parameters=[{'device_port': LaunchConfiguration('serialport').perform(context),
+        parameters=[{'device_port': LaunchConfiguration('kobuki_usb').perform(context),
                      'base_frame': 'base_footprint'}],
         remappings=[('/tf', ['/', robot_name, '/tf']), 
                     ('/tf_static', ['/', robot_name, '/tf_static'])],
