@@ -15,7 +15,7 @@ def launch_setup(context, *args, **kwargs):
     launch_description = [
         DeclareLaunchArgument(
             'use_sim_time',
-            default_value='false',
+            default_value='False',
             description='Use simulation (Gazebo) clock if true'),
         Node(
             package='ricbot_bringup',
@@ -41,7 +41,6 @@ def launch_setup(context, *args, **kwargs):
 
 
     # upload robot description
-    # TODO: move to robot.launch.py?
     launch_description.append(IncludeLaunchDescription(
         PythonLaunchDescriptionSource(find_pkg_share(
             'ricbot_bringup') + '/launch/includes/robot.launch.py'),
@@ -56,16 +55,16 @@ def launch_setup(context, *args, **kwargs):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument("xbox",       default_value="false"),
-        DeclareLaunchArgument("frontend",   default_value="true"),
-        DeclareLaunchArgument("drivers",    default_value="true"),
-        DeclareLaunchArgument("position",   default_value="true"),
-        DeclareLaunchArgument("camera",     default_value="true"),
-        DeclareLaunchArgument("laser",      default_value="true"),
-        DeclareLaunchArgument("depthcloud", default_value="true"),
-        DeclareLaunchArgument("rgb_camera", default_value="false"),
+        DeclareLaunchArgument("xbox",       default_value="False"),
+        DeclareLaunchArgument("frontend",   default_value="True"),
+        DeclareLaunchArgument("drivers",    default_value="True"),
+        DeclareLaunchArgument("position",   default_value="True"),
+        DeclareLaunchArgument("camera",     default_value="True"),
+        DeclareLaunchArgument("laser",      default_value="True"),
+        DeclareLaunchArgument("depthcloud", default_value="True"),
+        DeclareLaunchArgument("rgb_camera", default_value="False"),
 
-        DeclareLaunchArgument("simulation",    default_value="false"),
+        DeclareLaunchArgument("simulation",    default_value="False"),
         DeclareLaunchArgument("base",          default_value="kobuki"),
         DeclareLaunchArgument("3d_sensor",     default_value="d435"),
         DeclareLaunchArgument("robot_name",    default_value="green"),

@@ -3,7 +3,8 @@ from launch.actions import OpaqueFunction
 from launch_ros.actions import Node
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
-from ament_index_python.packages import get_package_share_directory as find_pkg_share
+from ament_index_python.packages import \
+    get_package_share_directory as find_pkg_share
 
 
 def launch_setup(context, *args, **kwargs):
