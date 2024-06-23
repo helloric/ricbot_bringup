@@ -20,7 +20,7 @@ def launch_setup(context, *args, **kwargs):
         # simple node with own Python 3 code
         Node(
             package='ricbot_bringup',
-            namespace='ricbot',
+            namespace='eve',
             executable='ricbot',
             name='ricbot'
         )
@@ -38,7 +38,7 @@ def launch_setup(context, *args, **kwargs):
             'robot_name': LaunchConfiguration('robot_name').perform(context),
             'update_rate': LaunchConfiguration('update_rate').perform(context)
         }.items()))
-    
+
     # TODO: pose-provider?
     # TODO: ricbot_navigation/launch/move_base.launch.py -> nav2_bringup
     # TODO: ricbot_bringup/launch/includes/mobile_base.launch.py -> cmd_vel_mux

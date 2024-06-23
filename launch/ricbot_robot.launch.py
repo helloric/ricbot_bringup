@@ -12,6 +12,8 @@ import os
 
 
 def launch_setup(context, *args, **kwargs):
+    robot_name = LaunchConfiguration('robot_name').perform(context)
+
     launch_description = [
         DeclareLaunchArgument(
             'use_sim_time',
@@ -19,7 +21,7 @@ def launch_setup(context, *args, **kwargs):
             description='Use simulation (Gazebo) clock if true'),
         Node(
             package='ricbot_bringup',
-            namespace='ricbot',
+            namespace=robot_name,
             executable='ricbot',
             name='ricbot'
         )
@@ -27,27 +29,29 @@ def launch_setup(context, *args, **kwargs):
 
     # load all drivers for the hardware
     launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(find_pkg_share('ricbot_bringup') + '/launch/includes/drivers.launch.py'),
-        launch_arguments = {
+        PythonLaunchDescriptionSource(
+            find_pkg_share('ricbot_bringup') +
+            '/launch/includes/drivers.launch.py'),
+        launch_arguments={
             'xbox': LaunchConfiguration('xbox').perform(context),
             'position': LaunchConfiguration('position').perform(context),
             'camera': LaunchConfiguration('camera').perform(context),
             'laser': LaunchConfiguration('laser').perform(context),
             'depthcloud': LaunchConfiguration('depthcloud').perform(context),
-            'rgb_camera':LaunchConfiguration('rgb_camera').perform(context),
+            'rgb_camera': LaunchConfiguration('rgb_camera').perform(context),
             'serialport': LaunchConfiguration('serialport').perform(context),
-            'robot_name': LaunchConfiguration('robot_name').perform(context)
+            'robot_name': robot_name
         }.items()))
-
 
     # upload robot description
     launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(find_pkg_share(
-            'ricbot_bringup') + '/launch/includes/robot.launch.py'),
+        PythonLaunchDescriptionSource(
+            find_pkg_share('ricbot_bringup') +
+            '/launch/includes/robot.launch.py'),
         launch_arguments={
             'base': LaunchConfiguration('base').perform(context),
             '3d_sensor': LaunchConfiguration('3d_sensor').perform(context),
-            'robot_name': LaunchConfiguration('robot_name').perform(context),
+            'robot_name': robot_name,
         }.items()))
     # just publish launch description and robot_state_publisher
     return launch_description

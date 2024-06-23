@@ -6,7 +6,6 @@ def generate_launch_description():
     return LaunchDescription([
         Node(
             package='ricbot_bringup',
-            namespace='ricbot',
             executable='ricbot',
             name='ricbot'
         )

@@ -11,6 +11,7 @@ from launch.substitutions import EnvironmentVariable
 
 import xacro
 
+
 def launch_setup(context, *args, **kwargs):
     launch_description = []
     base = LaunchConfiguration('base').perform(context)
@@ -44,5 +45,5 @@ def generate_launch_description():
         DeclareLaunchArgument("3d_sensor", default_value='d435'),
         DeclareLaunchArgument("robot_name", default_value='eve'),
         DeclareLaunchArgument("update_rate", default_value='5.0'),
-        OpaqueFunction(function = launch_setup)
+        OpaqueFunction(function=launch_setup)
     ])

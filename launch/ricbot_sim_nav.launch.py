@@ -16,20 +16,22 @@ def launch_setup(context, *args, **kwargs):
 
     robot_name = LaunchConfiguration('robot_name').perform(context)
 
-    # run robot with simulation parameter
     launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(find_pkg_share(
-            'ricbot_bringup') + '/launch/ricbot_sim.launch.py'),
-        launch_arguments={
-            'robot_name': robot_name
-        }.items()))
-    
-    launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(find_pkg_share(
-            'ricbot_navigation') + '/launch/nav2_bringup.launch.py'),
+        PythonLaunchDescriptionSource(
+            find_pkg_share('ricbot_navigation') +
+            '/launch/nav2_bringup.launch.py'),
         launch_arguments={
             'robot_name': robot_name,
             'autostart': 'True'
+        }.items()))
+
+    # run robot with simulation parameter
+    launch_description.append(IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            find_pkg_share('ricbot_bringup') +
+            '/launch/ricbot_sim.launch.py'),
+        launch_arguments={
+            'robot_name': robot_name
         }.items()))
 
     return launch_description

@@ -12,7 +12,6 @@ def launch_setup(context, *args, **kwargs):
     launch_description = []
     laser = LaunchConfiguration('laser').perform(context)
     camera = LaunchConfiguration('camera').perform(context)
-    xbox = LaunchConfiguration('xbox').perform(context)
     robot_name = LaunchConfiguration('robot_name').perform(context)
 
     # 360 LaserScan driver
@@ -35,8 +34,9 @@ def launch_setup(context, *args, **kwargs):
     # camera driver
     if camera:
         launch_description.append(IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(find_pkg_share('realsense2_camera') + '/launch/rs_launch.py'),
-            launch_arguments = {
+            PythonLaunchDescriptionSource(
+                find_pkg_share('realsense2_camera') + '/launch/rs_launch.py'),
+            launch_arguments={
                 'camera_name': 'camera',
                 'tf_prefix': 'camera',
                 'device_type': 'd435',
@@ -55,20 +55,24 @@ def launch_setup(context, *args, **kwargs):
             }.items()))
 
     # kobuki drivers
+    serial = LaunchConfiguration('serialport').perform(context)
     kobuki_node = ComposableNode(
         package='kobuki_node',
         name='kobuki_ros_node',
         plugin='kobuki_node::KobukiRos',
-        parameters=[{'device_port': LaunchConfiguration('serialport').perform(context),
-                     'base_frame': 'base_footprint'}],
-        remappings=[('/tf', ['/', robot_name, '/tf']), 
-                    ('/tf_static', ['/', robot_name, '/tf_static'])],
-        # remappings=[('mobile_base/odom', 'odom'),
-        #             ('mobile_base/enable', 'enable'),
-        #             ('mobile_base/disable', 'disable'),
-        #             ('mobile_base/joint_states', 'joint_states')]
+        parameters=[{
+            'device_port': serial,
+            'base_frame': 'base_footprint'
+        }],
+        remappings=[
+            ('/tf', ['/', robot_name, '/tf']),
+            ('/tf_static', ['/', robot_name, '/tf_static'])
+        ],
+        #    ('mobile_base/odom', 'odom'),
+        #    ('mobile_base/enable', 'enable'),
+        #    ('mobile_base/disable', 'disable'),
+        #    ('mobile_base/joint_states', 'joint_states'),
         )
-
 
     kobuki_auto_docking_node = ComposableNode(
         package='kobuki_auto_docking',
@@ -83,8 +87,7 @@ def launch_setup(context, *args, **kwargs):
         executable='component_container',
         composable_node_descriptions=[
             kobuki_node,
-            kobuki_auto_docking_node
-        ],
+            kobuki_auto_docking_node],
         output='both',
     ))
 
@@ -94,8 +97,11 @@ def launch_setup(context, *args, **kwargs):
     #     executable='kobuki_bumper2pc',
     #     output='screen',
     #     parameters=[{'pointcloud_radius': '0.24'}],
-    #     remappings=[('bumper2pointcloud/pointcloud', 'mobile_base/sensors/bumper_pointcloud'),
-    #                 ('bumper2pointcloud/core_sensors', 'mobile_base/sensors/core')]))
+    #     remappings=[
+    #         ('bumper2pointcloud/pointcloud',
+    #          'mobile_base/sensors/bumper_pointcloud'),
+    #         ('bumper2pointcloud/core_sensors',
+    #           'mobile_base/sensors/core')]))
 
     # start teleop with XBOX 360 controller
     # if xbox:
@@ -107,7 +113,6 @@ def launch_setup(context, *args, **kwargs):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument("xbox",       default_value="false"),
         DeclareLaunchArgument("position",   default_value="true"),
         DeclareLaunchArgument("camera",     default_value="true"),
         DeclareLaunchArgument("laser",      default_value="true"),
@@ -116,5 +121,5 @@ def generate_launch_description():
         DeclareLaunchArgument("serialport"),
         DeclareLaunchArgument("robot_name"),
 
-        OpaqueFunction(function = launch_setup)
+        OpaqueFunction(function=launch_setup)
     ])

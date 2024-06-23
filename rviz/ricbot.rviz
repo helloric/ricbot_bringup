@@ -240,14 +240,14 @@ Visualization Manager:
         Inertia: false
         Mass: false
       Name: RobotModel
-      TF Prefix: ""
+      TF Prefix: "eve"
       Update Interval: 0
       Value: true
       Visual Enabled: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: map
+    Fixed Frame: eve/map
     Frame Rate: 30
   Name: root
   Tools:
@@ -326,5 +326,5 @@ Window Geometry:
   Views:
     collapsed: false
   Width: 1200
-  X: 621
-  Y: 225
+  X: 2032
+  Y: 92
