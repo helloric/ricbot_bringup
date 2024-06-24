@@ -20,7 +20,7 @@ def launch_setup(context, *args, **kwargs):
         # simple node with own Python 3 code
         Node(
             package='ricbot_bringup',
-            namespace='eve',
+            # namespace='eve',
             executable='ricbot',
             name='ricbot'
         )

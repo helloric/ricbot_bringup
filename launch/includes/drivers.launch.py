@@ -64,10 +64,10 @@ def launch_setup(context, *args, **kwargs):
             'device_port': serial,
             'base_frame': 'base_footprint'
         }],
-        remappings=[
-            ('/tf', ['/', robot_name, '/tf']),
-            ('/tf_static', ['/', robot_name, '/tf_static'])
-        ],
+        #remappings=[
+        #    ('/tf', ['/', robot_name, '/tf']),
+        #    ('/tf_static', ['/', robot_name, '/tf_static'])
+        #],
         #    ('mobile_base/odom', 'odom'),
         #    ('mobile_base/enable', 'enable'),
         #    ('mobile_base/disable', 'disable'),
@@ -82,7 +82,7 @@ def launch_setup(context, *args, **kwargs):
     # packs to the container
     launch_description.append(ComposableNodeContainer(
         name='mobile_base_container',
-        namespace=f'/{robot_name}',
+        # namespace=f'/{robot_name}',
         package='rclcpp_components',
         executable='component_container',
         composable_node_descriptions=[

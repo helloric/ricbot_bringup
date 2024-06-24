@@ -13,11 +13,12 @@ import os
 
 def launch_setup(context, *args, **kwargs):
     robot_name = LaunchConfiguration('robot_name').perform(context)
+    simulation = LaunchConfiguration('simulation').perform(context)
 
     launch_description = [
         DeclareLaunchArgument(
             'use_sim_time',
-            default_value='False',
+            default_value=simulation,
             description='Use simulation (Gazebo) clock if true'),
         Node(
             package='ricbot_bringup',

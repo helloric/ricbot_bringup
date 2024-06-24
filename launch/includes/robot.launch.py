@@ -27,13 +27,14 @@ def launch_setup(context, *args, **kwargs):
     launch_description.append(Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{
-            'publish_frequency': freq,
-            'robot_description': robot_description.toxml()
-        }],
-        remappings=[
-            ('/tf', ['/', robot_name, '/tf']),
-            ('/tf_static', ['/', robot_name, '/tf_static'])]
+        parameters=[
+            {'use_sim_time': True},
+            {'publish_frequency': freq},
+            {'robot_description': robot_description.toxml()}
+        ],
+        # remappings=[
+        #     ('/tf', ['/', robot_name, '/tf']),
+        #     ('/tf_static', ['/', robot_name, '/tf_static'])]
         ))
 
     return launch_description

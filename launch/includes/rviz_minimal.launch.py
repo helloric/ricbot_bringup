@@ -18,9 +18,9 @@ def launch_setup(context, *args, **kwargs):
             name="rviz2",
             output='screen',
             arguments=['-d', '/rviz/ricbot.rviz'],
-            remappings=[('/tf', ['/', robot_name, '/tf']), 
-                        ('/tf_static', ['/', robot_name, '/tf_static']),
-                        ('__ns', ['/', robot_name])]
+            #remappings=[('/tf', ['/', robot_name, '/tf']), 
+            #            ('/tf_static', ['/', robot_name, '/tf_static']),
+            #            ('__ns', ['/', robot_name])]
     ))
 
     return launch_description
