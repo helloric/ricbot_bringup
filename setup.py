@@ -23,6 +23,9 @@ setup(
         (
             os.path.join('share', package_name, 'param'),
             glob(os.path.join('param', '*.yaml'))),
+        (
+            os.path.join('share', package_name, 'config'),
+            glob(os.path.join('config', '*.y*ml'))),
     ],
     install_requires = ['setuptools'],
     zip_safe = True,

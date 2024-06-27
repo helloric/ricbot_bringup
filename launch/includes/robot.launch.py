@@ -1,4 +1,5 @@
 # State publisher
+from pathlib import Path
 from launch import LaunchDescription
 from launch.actions import OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -21,9 +22,11 @@ def launch_setup(context, *args, **kwargs):
     freq = float(LaunchConfiguration('update_rate').perform(context))
 
     desc_pkg_path = find_pkg_share('ricbot_description')
-    robot_xacro_path = f"{desc_pkg_path}/robots/{robot_name}.urdf.xacro"
-    robot_description = xacro.process_file(robot_xacro_path)
-    # Takes the description and joint angles as inputs and publishes the 3D poses of the robot links
+    robot_xacro_base = Path(str(desc_pkg_path)) / 'robots'
+    robot_xacro_path = robot_xacro_base / f'{robot_name}.urdf.xacro'
+    robot_description = xacro.process_file(str(robot_xacro_path))
+    # Takes the description and joint angles as inputs and publishes
+    # the 3D poses of the robot links
     launch_description.append(Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',

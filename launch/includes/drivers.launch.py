@@ -22,14 +22,14 @@ def launch_setup(context, *args, **kwargs):
             package='rplidar_ros',
             executable='rplidar_composition',
             output='screen',
-            parameters=[{
-                'serial_port': '/dev/ttyUSB1',
-                'serial_baudrate': 115200,  # A1 / A2
+            parameters=[
+                {'serial_port': '/dev/ttyUSB1'},
+                {'serial_baudrate': 115200},  # A1 / A2
                 # 'serial_baudrate': 256000, # A3
-                'frame_id': 'laser',
-                'inverted': False,
-                'angle_compensate': True,
-            }]))
+                {'frame_id': 'laser'},
+                {'inverted': False},
+                {'angle_compensate': True},
+            ]))
 
     # camera driver
     if camera:
@@ -60,10 +60,10 @@ def launch_setup(context, *args, **kwargs):
         package='kobuki_node',
         name='kobuki_ros_node',
         plugin='kobuki_node::KobukiRos',
-        parameters=[{
-            'device_port': serial,
-            'base_frame': 'base_footprint'
-        }],
+        parameters=[
+            {'device_port': serial},
+            {'base_frame': 'base_footprint'}
+        ],
         #remappings=[
         #    ('/tf', ['/', robot_name, '/tf']),
         #    ('/tf_static', ['/', robot_name, '/tf_static'])
