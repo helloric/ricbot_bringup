@@ -17,10 +17,10 @@ def generate_launch_description():
             name='fleet_client',
             parameters=[
                 {'agent_id': 'ricbot_sim'},
-                {'com': 'grpc'},
-                {'uri': 'fleet-manager:50051'},
-                #{'com': 'websocket'},
-                #{'uri': 'ws://fleet-manager:8000/agent'},
+                # {'com': 'grpc'},
+                # {'uri': 'fleet-manager:50051'},
+                {'com': 'websocket'},
+                {'uri': 'ws://fleet-manager:8000/agent'},
                 {'robot_config': str(robot_config_file)}
             ]
         )
