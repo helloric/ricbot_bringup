@@ -1,5 +1,5 @@
 """Start the simulated RICBot, including its robot_description,
-state_publisher, nav2 and the custom ricbot.launch.py-node
+state_publisher and the custom ricbot.launch.py-node
 """
 from launch import LaunchDescription
 from launch.actions import OpaqueFunction
@@ -15,15 +15,6 @@ def launch_setup(context, *args, **kwargs):
     launch_description = []
 
     robot_name = LaunchConfiguration('robot_name').perform(context)
-
-    launch_description.append(IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            find_pkg_share('ricbot_navigation') +
-            '/launch/nav2_bringup.launch.py'),
-        launch_arguments={
-            'robot_name': robot_name,
-            'autostart': 'True'
-        }.items()))
 
     # run robot with simulation parameter
     launch_description.append(IncludeLaunchDescription(
