@@ -82,7 +82,7 @@ def launch_setup(context, *args, **kwargs):
     # packs to the container
     launch_description.append(ComposableNodeContainer(
         name='mobile_base_container',
-        # namespace=f'/{robot_name}',
+        namespace='',
         package='rclcpp_components',
         executable='component_container',
         composable_node_descriptions=[
