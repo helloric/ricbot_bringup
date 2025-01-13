@@ -1,11 +1,10 @@
 from launch import LaunchDescription
-from launch.actions import OpaqueFunction
-from launch.launch_description_sources import PythonLaunchDescriptionSource, FrontendLaunchDescriptionSource
-from launch_ros.actions import Node, PushRosNamespace
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+from launch.actions import \
+    OpaqueFunction, IncludeLaunchDescription, DeclareLaunchArgument
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from ament_index_python.packages import get_package_share_directory as find_pkg_share
-import os
+from ament_index_python.packages import \
+    get_package_share_directory as find_pkg_share
 
 
 def launch_setup(context, *args, **kwargs):

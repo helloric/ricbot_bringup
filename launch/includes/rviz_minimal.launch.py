@@ -1,16 +1,13 @@
 # Launch rviz2 with the configuration from the given robot name
 from launch import LaunchDescription
-from launch.actions import OpaqueFunction
+from launch.actions import OpaqueFunction, DeclareLaunchArgument
 from launch_ros.actions import Node
-from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
-from ament_index_python.packages import \
-    get_package_share_directory as find_pkg_share
+# from launch.substitutions import LaunchConfiguration
 
 
 def launch_setup(context, *args, **kwargs):
     launch_description = []
-    robot_name = LaunchConfiguration('robot_name').perform(context)
+    # robot_name = LaunchConfiguration('robot_name').perform(context)
 
     launch_description.append(Node(
             package='rviz2',
@@ -18,9 +15,9 @@ def launch_setup(context, *args, **kwargs):
             name="rviz2",
             output='screen',
             arguments=['-d', '/rviz/ricbot.rviz'],
-            #remappings=[('/tf', ['/', robot_name, '/tf']), 
-            #            ('/tf_static', ['/', robot_name, '/tf_static']),
-            #            ('__ns', ['/', robot_name])]
+            # remappings=[('/tf', ['/', robot_name, '/tf']),
+            #             ('/tf_static', ['/', robot_name, '/tf_static']),
+            #             ('__ns', ['/', robot_name])]
     ))
 
     return launch_description

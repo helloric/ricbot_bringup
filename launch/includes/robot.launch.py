@@ -1,22 +1,19 @@
 # State publisher
 from pathlib import Path
 from launch import LaunchDescription
-from launch.actions import OpaqueFunction
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.actions import OpaqueFunction, DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
-from launch.substitutions import Command, LaunchConfiguration
 from ament_index_python.packages import\
     get_package_share_directory as find_pkg_share
-from launch.substitutions import EnvironmentVariable
 
 import xacro
 
 
 def launch_setup(context, *args, **kwargs):
     launch_description = []
-    base = LaunchConfiguration('base').perform(context)
-    sensor = LaunchConfiguration('3d_sensor').perform(context)
+    # base = LaunchConfiguration('base').perform(context)
+    # sensor = LaunchConfiguration('3d_sensor').perform(context)
     robot_name = LaunchConfiguration('robot_name').perform(context)
 
     freq = float(LaunchConfiguration('update_rate').perform(context))

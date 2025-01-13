@@ -1,22 +1,25 @@
 from launch import LaunchDescription
-from launch.actions import OpaqueFunction, ExecuteProcess
+from launch.actions import \
+    IncludeLaunchDescription, DeclareLaunchArgument, \
+    OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch_ros.actions import Node, ComposableNodeContainer
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
-from ament_index_python.packages import get_package_share_directory as find_pkg_share
+from launch_ros.actions import Node, ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
+from ament_index_python.packages import \
+    get_package_share_directory as find_pkg_share
 
 
 def launch_setup(context, *args, **kwargs):
     launch_description = []
     laser = LaunchConfiguration('laser').perform(context)
     camera = LaunchConfiguration('camera').perform(context)
-    robot_name = LaunchConfiguration('robot_name').perform(context)
+    # robot_name = LaunchConfiguration('robot_name').perform(context)
 
     # 360 LaserScan driver
     if laser:
-        # node needs to be started directly, timeout if rplidar.launch.py is used
+        # node needs to be started directly,
+        # timeout if rplidar.launch.py is used
         launch_description.append(Node(
             name='rplidar_composition',
             package='rplidar_ros',
@@ -64,14 +67,14 @@ def launch_setup(context, *args, **kwargs):
             {'device_port': serial},
             {'base_frame': 'base_footprint'}
         ],
-        #remappings=[
-        #    ('/tf', ['/', robot_name, '/tf']),
-        #    ('/tf_static', ['/', robot_name, '/tf_static'])
-        #],
-        #    ('mobile_base/odom', 'odom'),
-        #    ('mobile_base/enable', 'enable'),
-        #    ('mobile_base/disable', 'disable'),
-        #    ('mobile_base/joint_states', 'joint_states'),
+        # remappings=[
+        #     ('/tf', ['/', robot_name, '/tf']),
+        #     ('/tf_static', ['/', robot_name, '/tf_static'])
+        # ],
+        #     ('mobile_base/odom', 'odom'),
+        #     ('mobile_base/enable', 'enable'),
+        #     ('mobile_base/disable', 'disable'),
+        #     ('mobile_base/joint_states', 'joint_states'),
         )
 
     kobuki_auto_docking_node = ComposableNode(
@@ -106,7 +109,9 @@ def launch_setup(context, *args, **kwargs):
     # start teleop with XBOX 360 controller
     # if xbox:
     #     launch_description.append(IncludeLaunchDescription(
-    #         PythonLaunchDescriptionSource(find_pkg_share('turtlebot2_teleop') + '/launch/turtlebot_joy.py')))
+    #         PythonLaunchDescriptionSource(
+    #             find_pkg_share('turtlebot2_teleop') +
+    #                 '/launch/turtlebot_joy.py')))
 
     return launch_description
 
