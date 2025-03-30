@@ -74,7 +74,8 @@ def generate_launch_description():
         DeclareLaunchArgument("3d_sensor",     default_value="d435"),
         DeclareLaunchArgument("robot_name",    default_value="green"),
 
-        DeclareLaunchArgument("serialport", default_value='/dev/ttyUSB0'),
+        DeclareLaunchArgument("kobuki_usb", default_value='/dev/ttyUSB1'),
+        DeclareLaunchArgument("laser_usb", default_value='/dev/ttyUSB0'),
 
         OpaqueFunction(function=launch_setup)
     ])

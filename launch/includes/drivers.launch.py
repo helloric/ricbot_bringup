@@ -20,13 +20,14 @@ def launch_setup(context, *args, **kwargs):
     if laser:
         # node needs to be started directly,
         # timeout if rplidar.launch.py is used
+        laser_usb = LaunchConfiguration('laser_usb').perform(context)
         launch_description.append(Node(
             name='rplidar_composition',
             package='rplidar_ros',
             executable='rplidar_composition',
             output='screen',
             parameters=[
-                {'serial_port': '/dev/ttyUSB1'},
+                {'serial_port': laser_usb},
                 {'serial_baudrate': 115200},  # A1 / A2
                 # 'serial_baudrate': 256000, # A3
                 {'frame_id': 'laser'},
@@ -58,7 +59,7 @@ def launch_setup(context, *args, **kwargs):
             }.items()))
 
     # kobuki drivers
-    serial = LaunchConfiguration('serialport').perform(context)
+    serial = LaunchConfiguration('kobuki_usb').perform(context)
     kobuki_node = ComposableNode(
         package='kobuki_node',
         name='kobuki_ros_node',
