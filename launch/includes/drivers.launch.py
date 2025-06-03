@@ -13,7 +13,7 @@ from ament_index_python.packages import \
 def launch_setup(context, *args, **kwargs):
     launch_description = []
     laser = LaunchConfiguration('laser').perform(context)
-    camera = LaunchConfiguration('camera').perform(context)
+    camera = LaunchConfiguration('realsense_camera').perform(context)
     # robot_name = LaunchConfiguration('robot_name').perform(context)
 
     # 360 LaserScan driver
@@ -120,11 +120,11 @@ def launch_setup(context, *args, **kwargs):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("position",   default_value="true"),
-        DeclareLaunchArgument("camera",     default_value="true"),
+        DeclareLaunchArgument("realsense_camera",     default_value="false"),
         DeclareLaunchArgument("laser",      default_value="true"),
         DeclareLaunchArgument("depthcloud", default_value="true"),
         DeclareLaunchArgument("rgb_camera", default_value="false"),
-        DeclareLaunchArgument("serialport"),
+        DeclareLaunchArgument("kobuki_usb"),
         DeclareLaunchArgument("robot_name"),
 
         OpaqueFunction(function=launch_setup)

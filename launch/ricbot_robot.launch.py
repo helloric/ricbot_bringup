@@ -40,7 +40,7 @@ def launch_setup(context, *args, **kwargs):
             'laser': LaunchConfiguration('laser').perform(context),
             'depthcloud': LaunchConfiguration('depthcloud').perform(context),
             'rgb_camera': LaunchConfiguration('rgb_camera').perform(context),
-            'serialport': LaunchConfiguration('serialport').perform(context),
+            'kobuki_usb': LaunchConfiguration('kobuki_usb').perform(context),
             'robot_name': robot_name
         }.items()))
 
