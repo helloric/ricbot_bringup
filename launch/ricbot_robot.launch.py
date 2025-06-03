@@ -34,12 +34,11 @@ def launch_setup(context, *args, **kwargs):
             find_pkg_share('ricbot_bringup') +
             '/launch/includes/drivers.launch.py'),
         launch_arguments={
-            'xbox': LaunchConfiguration('xbox').perform(context),
-            'position': LaunchConfiguration('position').perform(context),
-            'camera': LaunchConfiguration('camera').perform(context),
-            'laser': LaunchConfiguration('laser').perform(context),
+            'realsense_camera': LaunchConfiguration('realsense_camera').perform(context),
+            'lidar': LaunchConfiguration('lidar').perform(context),
             'depthcloud': LaunchConfiguration('depthcloud').perform(context),
-            'rgb_camera': LaunchConfiguration('rgb_camera').perform(context),
+            'webcam': LaunchConfiguration('webcam').perform(context),
+            'lidar_usb': LaunchConfiguration('lidar_usb').perform(context),
             'kobuki_usb': LaunchConfiguration('kobuki_usb').perform(context),
             'robot_name': robot_name
         }.items()))
@@ -60,22 +59,19 @@ def launch_setup(context, *args, **kwargs):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument("xbox",       default_value="False"),
-        DeclareLaunchArgument("frontend",   default_value="True"),
         DeclareLaunchArgument("drivers",    default_value="True"),
-        DeclareLaunchArgument("position",   default_value="True"),
-        DeclareLaunchArgument("camera",     default_value="True"),
-        DeclareLaunchArgument("laser",      default_value="True"),
-        DeclareLaunchArgument("depthcloud", default_value="True"),
-        DeclareLaunchArgument("rgb_camera", default_value="False"),
+        DeclareLaunchArgument("realsense_camera",     default_value="False"),
+        DeclareLaunchArgument("depthcloud", default_value="False"),
+        DeclareLaunchArgument("lidar",      default_value="True"),
+        DeclareLaunchArgument("webcam", default_value="True"),
 
         DeclareLaunchArgument("simulation",    default_value="False"),
         DeclareLaunchArgument("base",          default_value="kobuki"),
         DeclareLaunchArgument("3d_sensor",     default_value="d435"),
-        DeclareLaunchArgument("robot_name",    default_value="green"),
+        DeclareLaunchArgument("robot_name",    default_value="eve"),
 
         DeclareLaunchArgument("kobuki_usb", default_value='/dev/ttyUSB1'),
-        DeclareLaunchArgument("laser_usb", default_value='/dev/ttyUSB0'),
+        DeclareLaunchArgument("lidar_usb", default_value='/dev/ttyUSB0'),
 
         OpaqueFunction(function=launch_setup)
     ])

@@ -12,22 +12,22 @@ from ament_index_python.packages import \
 
 def launch_setup(context, *args, **kwargs):
     launch_description = []
-    laser = LaunchConfiguration('laser').perform(context)
+    lidar = LaunchConfiguration('lidar').perform(context)
     camera = LaunchConfiguration('realsense_camera').perform(context)
     # robot_name = LaunchConfiguration('robot_name').perform(context)
 
-    # 360 LaserScan driver
-    if laser:
+    # 360 lidar scan driver
+    if bool(lidar):
         # node needs to be started directly,
         # timeout if rplidar.launch.py is used
-        laser_usb = LaunchConfiguration('laser_usb').perform(context)
+        lidar_usb = LaunchConfiguration('lidar_usb').perform(context)
         launch_description.append(Node(
             name='rplidar_composition',
             package='rplidar_ros',
             executable='rplidar_composition',
             output='screen',
             parameters=[
-                {'serial_port': laser_usb},
+                {'serial_port': lidar_usb},
                 {'serial_baudrate': 115200},  # A1 / A2
                 # 'serial_baudrate': 256000, # A3
                 {'frame_id': 'laser'},
@@ -35,8 +35,8 @@ def launch_setup(context, *args, **kwargs):
                 {'angle_compensate': True},
             ]))
 
-    # camera driver
-    if camera:
+    # realsense camera driver
+    if bool(camera):
         launch_description.append(IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 find_pkg_share('realsense2_camera') + '/launch/rs_launch.py'),
@@ -107,24 +107,17 @@ def launch_setup(context, *args, **kwargs):
     #         ('bumper2pointcloud/core_sensors',
     #           'mobile_base/sensors/core')]))
 
-    # start teleop with XBOX 360 controller
-    # if xbox:
-    #     launch_description.append(IncludeLaunchDescription(
-    #         PythonLaunchDescriptionSource(
-    #             find_pkg_share('turtlebot2_teleop') +
-    #                 '/launch/turtlebot_joy.py')))
-
     return launch_description
 
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument("position",   default_value="true"),
-        DeclareLaunchArgument("realsense_camera",     default_value="false"),
-        DeclareLaunchArgument("laser",      default_value="true"),
-        DeclareLaunchArgument("depthcloud", default_value="true"),
-        DeclareLaunchArgument("rgb_camera", default_value="false"),
+        DeclareLaunchArgument("realsense_camera",     default_value="False"),
+        DeclareLaunchArgument("lidar",      default_value="True"),
+        DeclareLaunchArgument("depthcloud", default_value="True"),
+        DeclareLaunchArgument("webcam",     default_value="True"),
         DeclareLaunchArgument("kobuki_usb"),
+        DeclareLaunchArgument("lidar_usb"),
         DeclareLaunchArgument("robot_name"),
 
         OpaqueFunction(function=launch_setup)
