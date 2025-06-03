@@ -17,7 +17,7 @@ def launch_setup(context, *args, **kwargs):
     # robot_name = LaunchConfiguration('robot_name').perform(context)
 
     # 360 lidar scan driver
-    if bool(lidar):
+    if lidar in [True, 'True', 'true']:
         # node needs to be started directly,
         # timeout if rplidar.launch.py is used
         lidar_usb = LaunchConfiguration('lidar_usb').perform(context)
@@ -36,7 +36,11 @@ def launch_setup(context, *args, **kwargs):
             ]))
 
     # realsense camera driver
-    if bool(camera):
+    if camera  in [True, 'True', 'true']:
+        LogInfo(
+            msg=f"Value of camera: {camera}"
+        )
+
         launch_description.append(IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 find_pkg_share('realsense2_camera') + '/launch/rs_launch.py'),
